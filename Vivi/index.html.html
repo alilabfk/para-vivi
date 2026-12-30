@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Para Vivi · My Twin</title>
+
+  <!-- Fuentes vintage, manuscritas y retro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: #f6f1ea;
+      background-image:
+        radial-gradient(#e4dbce 1px, transparent 1px),
+        linear-gradient(rgba(215, 60, 50, 0.03) 1px, transparent 1px);
+      background-size: 16px 16px, 100% 24px;
+      color: #2b231c;
+      font-family: 'EB Garamond', Georgia, serif;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 12px max(20px, env(safe-area-inset-bottom));
+      line-height: 1.6;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .contenedor {
+      width: 100%;
+      max-width: 440px;
+      background-color: #fefcf9;
+      border: 1px solid #dfd2be;
+      border-radius: 12px;
+      padding: 28px 18px;
+      box-shadow: 0 10px 35px rgba(120, 60, 50, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contenedor::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: repeating-linear-gradient(45deg, #cc2e2e, #cc2e2e 10px, #ffffff 10px, #ffffff 20px);
+      opacity: 0.85;
+    }
+
+    /* --- PORTADA --- */
+    #portada {
+      text-align: center;
+      padding: 24px 6px;
+      position: relative;
+    }
+
+    .twin-tag {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #b5382d;
+      background-color: #fbeeed;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .titulo-vivi {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(3.2rem, 14vw, 3.8rem);
+      line-height: 1;
+      color: #1c1815;
+      margin-bottom: 2px;
+    }
+
+    .subtitulo-twin {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #8c3b32;
+      margin-bottom: 22px;
+      letter-spacing: 0.5px;
+    }
+
+    .marco-scrapbook {
+      background-color: #ffffff;
+      border: 1px solid #e8decb;
+      padding: 10px 10px 18px;
+      box-shadow: 0 6px 18px rgba(130, 80, 70, 0.08);
+      transform: rotate(-1.5deg);
+      margin: 0 auto 26px;
+      max-width: 270px;
+      position: relative;
+    }
+
+    .marco-scrapbook img {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+    }
+
+    .sticker-estrella {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      font-size: 1.3rem;
+      transform: rotate(15deg);
+    }
+
+    .pie-scrapbook {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.72rem;
+      color: #7a6e62;
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .btn-scrapbook {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background-color: #b5382d;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      min-height: 48px;
+      padding: 12px 28px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(181, 56, 45, 0.2);
+      transition: all 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-scrapbook:active,
+    .btn-scrapbook:focus-visible {
+      transform: scale(0.97);
+      background-color: #942b22;
+      outline: 2px solid #b5382d;
+      outline-offset: 2px;
+    }
+
+    /* --- CARTA --- */
+    #carta {
+      display: none;
+      animation: aparecerScrap 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes aparecerScrap {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .encabezado-carta {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #e8decb;
+      position: relative;
+    }
+
+    .encabezado-carta .titulo-vivi {
+      font-size: clamp(2.6rem, 11vw, 3.2rem);
+    }
+
+    .burbuja-mensaje {
+      display: inline-block;
+      background-color: #b5382d;
+      color: #ffffff;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.75rem;
+      padding: 6px 12px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      box-shadow: 2px 3px 0px #611710;
+    }
+
+    .poema-scrap {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      text-align: center;
+      color: #4a3a30;
+      background-color: #fbf6f0;
+      border: 1px dashed #b5382d;
+      padding: 16px 12px;
+      margin-bottom: 26px;
+      position: relative;
+      border-radius: 4px;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+
+    .poema-scrap::before {
+      content: '❤';
+      color: #b5382d;
+      font-size: 0.9rem;
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fefcf9;
+      padding: 0 6px;
+    }
+
+    .texto-carta p {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      text-align: left;
+      color: #2b231c;
+      overflow-wrap: anywhere;
+    }
+
+    .galeria-scrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 22px 0 26px;
+    }
+
+    .galeria-scrap .polaroid {
+      background-color: #ffffff;
+      border: 1px solid #e2d7c5;
+      padding: 6px 6px 12px;
+      box-shadow: 0 4px 10px rgba(120, 70, 60, 0.06);
+    }
+
+    .galeria-scrap .polaroid:nth-child(1) {
+      transform: rotate(-2deg);
+    }
+
+    .galeria-scrap .polaroid:nth-child(2) {
+      transform: rotate(2deg);
+    }
+
+    .galeria-scrap .polaroid img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .galeria-scrap .pie-foto {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.65rem;
+      color: #7a6e62;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .firma {
+      margin-top: 30px;
+      padding-top: 14px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.84rem;
+      color: #3b3027;
+      border-top: 1px dotted #dfd2be;
+    }
+
+    .firma span {
+      display: block;
+      margin-top: 4px;
+      font-style: italic;
+      color: #b5382d;
+      font-weight: bold;
+    }
+
+    /* --- SEPARADOR Y BONUS MÚSICA --- */
+    .separador-bonus {
+      margin: 34px 0 20px;
+      padding-top: 22px;
+      border-top: 2px dashed #dfd2be;
+      text-align: center;
+    }
+
+    .nota-bonus {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.98rem;
+      color: #8c3b32;
+      margin-bottom: 14px;
+    }
+
+    #seccion-cancion {
+      display: none;
+      margin-top: 18px;
+      padding: 18px 14px;
+      background-color: #faf5ee;
+      border: 1px solid #e8decb;
+      border-radius: 8px;
+      animation: aparecerScrap 0.6s ease forwards;
+    }
+
+    .cancion-etiqueta {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #b5382d;
+      font-weight: bold;
+    }
+
+    .cancion-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1c1815;
+      margin-top: 3px;
+    }
+
+    .cancion-artista {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.78rem;
+      color: #7a6e62;
+      margin-bottom: 14px;
+    }
+
+    #audio-cancion {
+      width: 100%;
+      height: 42px;
+      margin-bottom: 14px;
+      accent-color: #b5382d;
+    }
+
+    .letras-sync {
+      max-height: 175px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 8px 6px;
+      scroll-behavior: smooth;
+      text-align: center;
+      border-top: 1px solid #ebdcc5;
+    }
+
+    .letras-sync .linea {
+      font-family: 'EB Garamond', serif;
+      font-size: 1rem;
+      color: #9c8b7a;
+      margin: 12px 0;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .letras-sync .en {
+      display: block;
+      font-weight: 700;
+      color: #2b231c;
+    }
+
+    .letras-sync .es {
+      display: block;
+      font-weight: 400;
+      font-size: 0.92rem;
+      color: #9c8b7a;
+      margin-top: 2px;
+    }
+
+    .letras-sync .linea.activa {
+      transform: scale(1.03);
+    }
+
+    .letras-sync .linea.activa .en {
+      color: #b5382d;
+    }
+
+    .letras-sync .linea.activa .es {
+      color: #8c3b32;
+    }
+
+    .acciones-finales {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .btn-link-suave {
+      background: none;
+      border: none;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.76rem;
+      color: #8c3b32;
+      text-decoration: underline;
+      cursor: pointer;
+      min-height: 40px;
+      padding: 8px 12px;
+      touch-action: manipulation;
+    }
+
+    .pie {
+      margin-top: 26px;
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.68rem;
+      color: #b5382d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <!-- ==================== PORTADA ==================== -->
+    <div id="portada">
+      <span class="twin-tag">♥ My Twin · my only best friend ♥</span>
+      <h1 class="titulo-vivi">Para Vivi</h1>
+      <p class="subtitulo-twin">un pedacito de lo que se quedó guardado</p>
+
+      <figure class="marco-scrapbook">
+        <span class="sticker-estrella">⭐</span>
+        <img src="portadavivi.gif" alt="Para Vivi" loading="eager">
+        <figcaption class="pie-scrapbook">You're my favorite puchen, twin</figcaption>
+      </figure>
+
+      <button type="button" class="btn-scrapbook" onclick="abrirCarta()">Abrir carta</button>
+    </div>
+
+    <!-- ==================== CARTA ==================== -->
+    <div id="carta">
+      <div class="encabezado-carta">
+        <div class="burbuja-mensaje">Te amo, eres la mejor</div>
+        <h2 class="titulo-vivi">Vivi</h2>
+        <p class="subtitulo-twin">gracias por ser mi mitad en todo</p>
+      </div>
+
+      <div class="poema-scrap">"Si la esmeralda se opacara,
+si el oro perdiera su color,
+entonces, se acabaría
+nuestro amor.
+
+Si el sol no calentara,
+si la luna no existiera,
+entonces, no tendría
+sentido vivir en esta tierra
+como tampoco tendría sentido
+vivir sin mi vida,
+la mujer de mis sueños,
+la que me da la alegría...
+
+Si el mundo no girara
+o el tiempo no existiese,
+entonces, jamás moriría
+Jamás morirías
+tampoco nuestro amor...
+pero el tiempo no es necesario
+nuestro amor es eterno
+no necesitamos del sol
+de la luna o los astros
+para seguir amándonos...
+
+Si la vida fuera otra
+y la muerte llegase
+entonces, te amaría hoy, mañana...
+por siempre... todavía."
+
+-Por siempre · Mario Benedetti</div>
+
+      <div class="texto-carta">
+        <p>Mi Vivi,</p>
+
+        <p>En <em>¡Mes Musas!</em> quise escribir con todo el cariño que les tengo, intentando que cupiera lo que siento en un solo lugar, pero contigo hay un afecto que a veces se me desborda y no cabe en ningún margen. Ya en tus cartas de cumpleaños te lo había dejado entre líneas, sabes que compartimos el mismo humor, pero hoy lo digo todavía más claro, me encanta cómo eres, incluso cuando me llevas la contraria. Hay cosas que solo cobran sentido cuando te las digo de frente, de twin a twin.</p>
+
+        <div class="galeria-scrap">
+          <figure class="polaroid">
+            <img src="neru y vivi.jpg" alt="Recuerdo con Vivi" loading="lazy">
+            <figcaption class="pie-foto">Neru &amp; Teto</figcaption>
+          </figure>
+          <figure class="polaroid">
+            <img src="len y vivi.jpg" alt="Recuerdo" loading="lazy">
+            <figcaption class="pie-foto">us</figcaption>
+          </figure>
+        </div>
+
+        <p>La verdad, a veces me sorprende que sigamos siendo amigos. Tenemos discusiones, chocamos y no estamos de acuerdo en todo, hay días en que pensamos distinto, en que nos decimos cosas que pueden llegar a herir o sonar insultantes para alguno de los dos, o en que cada quien defiende su postura hasta el cansancio. Pero lejos de alejarme o de hacerme dudar, siento que justo eso hace que lo nuestro sea muy nuestro, una amistad real que no se basa en pensar igual ni en decir siempre lo mismo, y que es imposible de confundir con ninguna otra.</p>
+
+        <p>Muchas veces me dan ganas de comerte, no porque sea caníbal, o bueno, tal vez sí, pero solo contigo, sino porque de tanto afecto se me junta un nudo raro en el pecho y solo quiero abrazarte por siempre, apretarte hasta que se nos pase el cansancio y no soltarte. Quiero ser tu persona especial, porque tú ya eres la mía y siempre lo serás. Eres el rojo más bonito que he visto en mi existencia, y ojalá permanezca así, te amo como se ama a las rosas rojas y a ese color, tan única como una Luna roja que solo se ha visto unas cuantas veces en décadas.</p>
+
+        <p>Gracias por quedarte incluso cuando discutimos, por leerme entre líneas cuando no me sé explicar, por aguantar mis ocurrencias y por seguir siendo mi <em>twin</em>. Pase lo que pase, y aunque mañana volvamos a pelear por cualquier tontería, aquí sigo.</p>
+      </div>
+
+      <div class="firma">
+        Con todo mi amor y cariño,
+        <span>La persona que desea comerte</span>
+      </div>
+
+      <!-- ==================== BONUS MÚSICA ==================== -->
+      <div class="separador-bonus">
+        <p class="nota-bonus">Te dejé algo más aquí abajo...</p>
+        <button type="button" class="btn-scrapbook" id="btn-cancion" onclick="mostrarCancion()">
+          Escuchar canción dedicada
+        </button>
+
+        <section id="seccion-cancion" aria-label="Canción dedicada">
+          <span class="cancion-etiqueta">Canción que me hace pensar en ti</span>
+          <h3 class="cancion-titulo">Queen Of My Heart</h3>
+          <p class="cancion-artista">Jan &amp; Dean</p>
+
+          <audio id="audio-cancion" controls playsinline preload="metadata" src="Queen Of My Heart.mp4"></audio>
+
+          <div class="letras-sync" id="letras-sync">
+  <p class="linea" data-time="0">
+    <strong class="en">May I explain right from the start?</strong>
+    <span class="es">¿Puedo explicarlo desde el principio?</span>
+  </p>
+  <p class="linea" data-time="8">
+    <strong class="en">You've always been queen of my heart</strong>
+    <span class="es">Siempre has sido la reina de mi corazón</span>
+  </p>
+  <p class="linea" data-time="15">
+    <strong class="en">Ooh-wee, ooh-wee</strong>
+    <span class="es">Ooh-wee, ooh-wee</span>
+  </p>
+  <p class="linea" data-time="20">
+    <strong class="en">Queen of my heart</strong>
+    <span class="es">Reina de mi corazón</span>
+  </p>
+  <p class="linea" data-time="26">
+    <strong class="en">(Queen of my heart)</strong>
+    <span class="es">(Reina de mi corazón)</span>
+  </p>
+  <p class="linea" data-time="30">
+    <strong class="en">No matter what I've said or done</strong>
+    <span class="es">No importa lo que he dicho o hecho</span>
+  </p>
+  <p class="linea" data-time="37">
+    <strong class="en">To me you'll be my only one</strong>
+    <span class="es">Para mí serás la única</span>
+  </p>
+  <p class="linea" data-time="45">
+    <strong class="en">Ooh-wee, ooh-wee</strong>
+    <span class="es">Ooh-wee, ooh-wee</span>
+  </p>
+  <p class="linea" data-time="49">
+    <strong class="en">Queen of my heart</strong>
+    <span class="es">Reina de mi corazón</span>
+  </p>
+  <p class="linea" data-time="52">
+    <strong class="en">🎶</strong>
+  </p>
+  <p class="linea" data-time="58">
+    <strong class="en">Here is my heart</strong>
+    <span class="es">Aquí está mi corazón</span>
+  </p>
+  <p class="linea" data-time="62">
+    <strong class="en">To do with as you please</strong>
+    <span class="es">Para hacer lo que quieras</span>
+  </p>
+  <p class="linea" data-time="66">
+    <strong class="en">Here is the key</strong>
+    <span class="es">Aquí está la llave</span>
+  </p>
+  <p class="linea" data-time="69">
+    <strong class="en">Open and you'll see</strong>
+    <span class="es">Abre y verás</span>
+  </p>
+  <p class="linea" data-time="73">
+    <strong class="en">You'll find a love, a love all your own</strong>
+    <span class="es">Encontrarás un amor, un amor completamente tuyo</span>
+  </p>
+  <p class="linea" data-time="80">
+    <strong class="en">Here lies your treasure, here lies your throne</strong>
+    <span class="es">Aquí yace tu tesoro, aquí yace tu trono</span>
+  </p>
+  <p class="linea" data-time="86">
+    <strong class="en">Queen of my heart</strong>
+    <span class="es">Reina de mi corazón</span>
+  </p>
+  <p class="linea" data-time="88">
+    <strong class="en">No matter what I've said or done</strong>
+    <span class="es">No importa lo que he dicho o hecho</span>
+  </p>
+  <p class="linea" data-time="96">
+    <strong class="en">To me you'll be my only one</strong>
+    <span class="es">Para mí serás la única</span>
+  </p>
+  <p class="linea" data-time="103">
+    <strong class="en">Ooh-wee, ooh-wee</strong>
+    <span class="es">Ooh-wee, ooh-wee</span>
+  </p>
+  <p class="linea" data-time="107">
+    <strong class="en">Queen of my heart</strong>
+    <span class="es">Reina de mi corazón</span>
+  </p>
+  <p class="linea" data-time="117">
+    <strong class="en">Queen</strong>
+    <span class="es">Reina</span>
+  </p>
+  <p class="linea" data-time="122">
+    <strong class="en">Queen of my heart</strong>
+    <span class="es">Reina de mi corazón</span>
+  </p>
+  <p class="linea" data-time="129">
+    <strong class="en">Queen of my heart</strong>
+    <span class="es">Reina de mi corazón</span>
+  </p>
+  <p class="linea" data-time="137">
+    <strong class="en">Queen of my heart</strong>
+    <span class="es">Reina de mi corazón</span>
+  </p>
+  <p class="linea" data-time="144">
+    <strong class="en">🎶</strong>
+  </p>
+</div>
+
+
+          <div class="acciones-finales">
+            <button type="button" class="btn-link-suave" onclick="volverArriba()">Volver arriba de la carta</button>
+          </div>
+        </section>
+      </div>
+
+      <p class="pie">♥ twin forever ♥</p>
+    </div>
+  </div>
+
+  <script>
+    function abrirCarta() {
+      document.getElementById('portada').style.display = 'none';
+      document.getElementById('carta').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function mostrarCancion() {
+      const seccion = document.getElementById('seccion-cancion');
+      const boton = document.getElementById('btn-cancion');
+      seccion.style.display = 'block';
+      boton.style.display = 'none';
+      seccion.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function volverArriba() {
+      document.getElementById('carta').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    const audio = document.getElementById('audio-cancion');
+    const cajaLetras = document.getElementById('letras-sync');
+    const lineas = Array.from(document.querySelectorAll('#letras-sync .linea'));
+
+    function sincronizarLetra() {
+      const t = audio.currentTime;
+      let idxActiva = -1;
+
+      for (let i = 0; i < lineas.length; i++) {
+        const inicio = Number(lineas[i].dataset.time);
+        if (!Number.isNaN(inicio) && t >= inicio) idxActiva = i;
+      }
+
+      lineas.forEach((el, i) => {
+        const activa = i === idxActiva;
+        el.classList.toggle('activa', activa);
+
+        if (activa) {
+          const destino =
+            el.offsetTop - cajaLetras.clientHeight / 2 + el.clientHeight / 2;
+          cajaLetras.scrollTo({ top: Math.max(0, destino), behavior: 'smooth' });
+        }
+      });
+    }
+
+    if (audio && cajaLetras && lineas.length) {
+      audio.addEventListener('timeupdate', sincronizarLetra);
+      audio.addEventListener('seeked', sincronizarLetra);
+    }
+  </script>
+
+</body>
+</html> 
